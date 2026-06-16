@@ -10,10 +10,10 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - school_pgdata:/var/lib/postgresql/data
 
   backend:
-    build: ./backend
+    image: school-backend
     container_name: school-backend
     restart: always
     depends_on:
@@ -29,7 +29,7 @@ services:
       DB_NAME: school_timetable
 
   frontend:
-    build: ./frontend
+    image: school-frontend
     container_name: school-frontend
     restart: always
     depends_on:
@@ -38,4 +38,5 @@ services:
       - "5173:5173"
 
 volumes:
-  postgres_data:
+  school_pgdata:
+    external: true
