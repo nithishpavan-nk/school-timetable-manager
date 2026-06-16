@@ -21,7 +21,7 @@ function Dashboard() {
       try {
         const response =
           await axios.get(
-            "http://localhost:5000/api/dashboard/stats"
+            "http://54.206.99.36:5000/api/dashboard/stats"
           );
 
         setStats(response.data);

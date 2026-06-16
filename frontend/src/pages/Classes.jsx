@@ -14,7 +14,7 @@ function Classes() {
   });
 
   const API_URL =
-    "http://localhost:5000/api/classes";
+    "http://54.206.99.36:5000/api/classes";
 
   // Load Classes
   const fetchClasses = async () => {

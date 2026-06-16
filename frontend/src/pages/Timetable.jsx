@@ -35,13 +35,13 @@ function Timetable() {
         classesRes,
       ] = await Promise.all([
         axios.get(
-          "http://localhost:5000/api/subjects"
+          "http://54.206.99.36:5000/api/subjects"
         ),
         axios.get(
-          "http://localhost:5000/api/teachers"
+          "http://54.206.99.36:5000/api/teachers"
         ),
         axios.get(
-          "http://localhost:5000/api/classes"
+          "http://54.206.99.36:5000/api/classes"
         ),
       ]);
 
@@ -97,7 +97,7 @@ function Timetable() {
     try {
       const response =
         await axios.get(
-          `http://localhost:5000/api/timetable/${encodeURIComponent(
+          `http://54.206.99.36:5000/api/timetable/${encodeURIComponent(
             className
           )}`
         );
@@ -206,7 +206,7 @@ function Timetable() {
   const saveTimetable = async () => {
     try {
       await axios.post(
-        "http://localhost:5000/api/timetable/save",
+        "http://54.206.99.36:5000/api/timetable/save",
         {
           className: selectedClass,
           timetable:
@@ -237,7 +237,7 @@ function Timetable() {
 
     try {
       await axios.delete(
-        `http://localhost:5000/api/timetable/${encodeURIComponent(
+        `http://54.206.99.36:5000/api/timetable/${encodeURIComponent(
           selectedClass
         )}`
       );
