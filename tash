@@ -1,0 +1,100 @@
+[1mdiff --git a/frontend/src/pages/Classes.jsx b/frontend/src/pages/Classes.jsx[m
+[1mindex 84ff505..ac8e9e7 100644[m
+[1m--- a/frontend/src/pages/Classes.jsx[m
+[1m+++ b/frontend/src/pages/Classes.jsx[m
+[36m@@ -14,7 +14,7 @@[m [mfunction Classes() {[m
+   });[m
+ [m
+   const API_URL =[m
+[31m-    "http://localhost:5000/api/classes";[m
+[32m+[m[32m    "/api/classes";[m
+ [m
+   // Load Classes[m
+   const fetchClasses = async () => {[m
+[1mdiff --git a/frontend/src/pages/Dashboard.jsx b/frontend/src/pages/Dashboard.jsx[m
+[1mindex 7bedb4e..319205f 100644[m
+[1m--- a/frontend/src/pages/Dashboard.jsx[m
+[1m+++ b/frontend/src/pages/Dashboard.jsx[m
+[36m@@ -21,7 +21,7 @@[m [mfunction Dashboard() {[m
+       try {[m
+         const response =[m
+           await axios.get([m
+[31m-            "http://localhost:5000/api/dashboard/stats"[m
+[32m+[m[32m            "/api/dashboard/stats"[m
+           );[m
+ [m
+         setStats(response.data);[m
+[1mdiff --git a/frontend/src/pages/Subjects.jsx b/frontend/src/pages/Subjects.jsx[m
+[1mindex d5e9f52..5133fc4 100644[m
+[1m--- a/frontend/src/pages/Subjects.jsx[m
+[1m+++ b/frontend/src/pages/Subjects.jsx[m
+[36m@@ -13,7 +13,7 @@[m [mfunction Subjects() {[m
+   });[m
+ [m
+   const API_URL =[m
+[31m-    "http://localhost:5000/api/subjects";[m
+[32m+[m[32m    "/api/subjects";[m
+ [m
+   // Load Subjects[m
+   const fetchSubjects = async () => {[m
+[1mdiff --git a/frontend/src/pages/Teachers.jsx b/frontend/src/pages/Teachers.jsx[m
+[1mindex 6ed93da..d6cf543 100644[m
+[1m--- a/frontend/src/pages/Teachers.jsx[m
+[1m+++ b/frontend/src/pages/Teachers.jsx[m
+[36m@@ -14,7 +14,7 @@[m [mfunction Teachers() {[m
+   });[m
+ [m
+   const API_URL =[m
+[31m-    "http://localhost:5000/api/teachers";[m
+[32m+[m[32m    "/api/teachers";[m
+ [m
+   // Load Teachers[m
+   const fetchTeachers = async () => {[m
+[1mdiff --git a/frontend/src/pages/Timetable.jsx b/frontend/src/pages/Timetable.jsx[m
+[1mindex 40d3a9c..b296656 100644[m
+[1m--- a/frontend/src/pages/Timetable.jsx[m
+[1m+++ b/frontend/src/pages/Timetable.jsx[m
+[36m@@ -35,13 +35,13 @@[m [mfunction Timetable() {[m
+         classesRes,[m
+       ] = await Promise.all([[m
+         axios.get([m
+[31m-          "http://localhost:5000/api/subjects"[m
+[32m+[m[32m          "/api/subjects"[m
+         ),[m
+         axios.get([m
+[31m-          "http://localhost:5000/api/teachers"[m
+[32m+[m[32m          "/api/teachers"[m
+         ),[m
+         axios.get([m
+[31m-          "http://localhost:5000/api/classes"[m
+[32m+[m[32m          "/api/classes"[m
+         ),[m
+       ]);[m
+ [m
+[36m@@ -97,7 +97,7 @@[m [mfunction Timetable() {[m
+     try {[m
+       const response =[m
+         await axios.get([m
+[31m-          `http://localhost:5000/api/timetable/${encodeURIComponent([m
+[32m+[m[32m          `/api/timetable/${encodeURIComponent([m
+             className[m
+           )}`[m
+         );[m
+[36m@@ -206,7 +206,7 @@[m [mfunction Timetable() {[m
+   const saveTimetable = async () => {[m
+     try {[m
+       await axios.post([m
+[31m-        "http://localhost:5000/api/timetable/save",[m
+[32m+[m[32m        "/api/timetable/save",[m
+         {[m
+           className: selectedClass,[m
+           timetable:[m
+[36m@@ -237,7 +237,7 @@[m [mfunction Timetable() {[m
+ [m
+     try {[m
+       await axios.delete([m
+[31m-        `http://localhost:5000/api/timetable/${encodeURIComponent([m
+[32m+[m[32m        `api/timetable/${encodeURIComponent([m
+           selectedClass[m
+         )}`[m
+       );[m
