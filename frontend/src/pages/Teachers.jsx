@@ -14,7 +14,7 @@ function Teachers() {
   });
 
   const API_URL =
-    "http://54.153.225.50:5000/api/teachers";
+    "/api/teachers";
 
   // Load Teachers
   const fetchTeachers = async () => {

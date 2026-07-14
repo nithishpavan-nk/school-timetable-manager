@@ -13,7 +13,7 @@ function Subjects() {
   });
 
   const API_URL =
-    "http://54.153.225.50:5000/api/subjects";
+    "/api/subjects";
 
   // Load Subjects
   const fetchSubjects = async () => {
